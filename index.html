@@ -153,7 +153,11 @@
   .cohort-screen::after{content:"";position:absolute;top:9px;left:50%;width:70px;height:20px;margin-left:-35px;border-radius:12px;background:#000;z-index:3}
   .cohort-clip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
   .cohort-clip.on{opacity:1}
-  .cohort-clip.ph{display:flex;align-items:flex-start;justify-content:center;padding-top:52px;font:800 20px "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .cohort-clip.ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 18px;text-align:center;font:800 20px "Plus Jakarta Sans",sans-serif;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .cohort-clip.ph img{width:58%;aspect-ratio:1;border-radius:26%;object-fit:cover;box-shadow:0 18px 36px -14px rgba(0,0,0,.55)}
+  .cohort-title{position:relative;margin-bottom:18px;text-align:center}
+  .cohort-title b{display:block;font:800 13px/1 "Plus Jakarta Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#fff}
+  .cohort-title small{display:block;margin-top:6px;font-size:12.5px;color:rgba(255,255,255,.75)}
   .cohort-pause{position:absolute;right:12px;bottom:12px;z-index:4;width:44px;height:44px;border:0;border-radius:50%;cursor:pointer;
     display:grid;place-items:center;color:#fff;background:rgba(15,10,32,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,transform .2s}
   .cohort-pause:hover{background:rgba(15,10,32,.8)} .cohort-pause:active{transform:scale(.92)}
@@ -708,6 +712,7 @@
       <div class="cohort reveal" id="cohort" aria-label="Games built by the Batch 1 cohort">
         <div class="cohort-rail l" role="group" aria-label="Pick a game"></div>
         <div class="cohort-center">
+          <div class="cohort-title"><b>Game Showcase</b><small>Made by Batch 1 studios. Tap a game to play.</small></div>
           <div class="cohort-phone">
             <div class="cohort-screen" id="cohortScreen">
               <button class="cohort-pause" id="cohortPause" type="button" aria-pressed="false" aria-label="Pause gameplay">
@@ -1241,12 +1246,12 @@
       {slug:'sand-claw', name:'Sand Claw', genre:'Puzzle', studio:'Lato Games', c:['#f6b73c','#e2711d'], icon:'games/sand-claw/icon.webp', clip:'games/sand-claw/clip.mp4', poster:'games/sand-claw/poster.webp'},
       {slug:'cats-chase', name:'Cat\'s Chase', genre:'Puzzle', studio:'Summerland Games', c:['#ffb98a','#e07b39'], icon:'games/cats-chase/icon.webp', clip:'games/cats-chase/clip.mp4', poster:'games/cats-chase/poster.webp'},
       {slug:'pop-hero', name:'Pop Hero', genre:'Arcade', studio:'IF Play', c:['#7b5cd6','#3b2a7a'], icon:'games/pop-hero/icon.webp', clip:'games/pop-hero/clip.mp4', poster:'games/pop-hero/poster.webp'},
-      {slug:'crowd-out', name:'Crowd Out', genre:'Puzzle', studio:'Outmind Studio', c:['#ff6b6b','#c92a2a'], icon:'games/crowd-out/icon.webp', clip:'games/crowd-out/clip.mp4', poster:'games/crowd-out/poster.webp'},
-      {slug:'piggy-bonk', name:'Piggy Bonk!', genre:'Casual', studio:'Summerland Games', c:['#c0eb75','#74b816'], icon:'games/piggy-bonk/icon.webp', clip:'games/piggy-bonk/clip.mp4', poster:'games/piggy-bonk/poster.webp'},
+      {slug:'blast-connect', name:'Blast Connect', genre:'Puzzle', studio:'IF Play', c:['#4dabf7','#e8590c'], icon:'games/blast-connect/icon.webp'},
+      {slug:'purrfect-sushi-idle', name:'Purrfect Sushi Idle', genre:'Casual', studio:'Peakxl', c:['#66d9e8','#e8a15c'], icon:'games/purrfect-sushi-idle/icon.webp'},
       {slug:'seaventure', name:'Seaventure', genre:'Casual', studio:'Outmind Studio', c:['#66d9e8','#1098ad'], icon:'games/seaventure/icon.webp', clip:'games/seaventure/clip.mp4', poster:'games/seaventure/poster.webp'},
       {slug:'lava-push', name:'Lava Push', genre:'Casual', studio:'IF Play', c:['#ff8a5c','#d9480f'], icon:'games/lava-push/icon.webp', clip:'games/lava-push/clip.mp4', poster:'games/lava-push/poster.webp'},
       {slug:'water-tank-sort', name:'Water Tank Sort', genre:'Puzzle', studio:'IF Play', c:['#748ffc','#364fc7'], icon:'games/water-tank-sort/icon.webp', clip:'games/water-tank-sort/clip.mp4', poster:'games/water-tank-sort/poster.webp'},
-      {slug:'ranch-venture', name:'Ranch Venture', genre:'Casual', studio:'Lato Games', c:['#8ce99a','#2f9e44'], icon:'games/ranch-venture/icon.webp', clip:'games/ranch-venture/clip.mp4', poster:'games/ranch-venture/poster.webp'},
+      {slug:'grass-collect', name:'Grass Collect', genre:'Casual', studio:'IF Play', c:['#8ce99a','#2f9e44'], icon:'games/grass-collect/icon.webp'},
       {slug:'canon-evolution', name:'Canon Evolution', genre:'Casual', studio:'RAXY Dev', c:['#74c0fc','#1c7ed6'], icon:'games/canon-evolution/icon.webp', clip:'games/canon-evolution/clip.mp4', poster:'games/canon-evolution/poster.webp'}
     ];
     var root = document.getElementById('cohort'); if(!root) return;
@@ -1283,7 +1288,8 @@
         clip.addEventListener('ended', function(){ if(i === current) next(); });
       } else {
         clip = document.createElement('div'); clip.className = 'ph'; clip.style.background = 'linear-gradient(180deg,'+g.c[0]+','+g.c[1]+')';
-        clip.textContent = g.name;
+        if(g.icon){ var big = document.createElement('img'); big.src = g.icon; big.alt = ''; big.loading = 'lazy'; clip.appendChild(big); }
+        var cap = document.createElement('span'); cap.textContent = g.name; clip.appendChild(cap);
       }
       clip.classList.add('cohort-clip'); clip.setAttribute('aria-hidden','true');
       screen.insertBefore(clip, pauseBtn);
