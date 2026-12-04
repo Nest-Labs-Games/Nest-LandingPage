@@ -118,14 +118,18 @@
     background:radial-gradient(circle,rgba(38,12,84,.5),transparent 62%);filter:blur(30px)}
   .hero .wrap{position:relative;z-index:2}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:stretch}
-  .hero-box{position:relative;display:flex;flex-direction:column;padding:14px 0}
+  .hero-box{position:relative;display:flex;flex-direction:column;justify-content:center;padding:14px 0}
   .hero-box .eyebrow{color:#e7dcff}
   .hero-box .eyebrow::before{background:rgba(255,255,255,.8)}
   .hero-box h1{font-size:clamp(34px,4.7vw,54px);color:#fff;margin:22px 0 20px}
   .hero-box p{color:rgba(255,255,255,.86);font-size:17px;max-width:440px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-  .hero-box .nestmark{margin-top:auto;padding-top:40px}
-  .hero-box .nestmark img{height:26px;filter:brightness(0) invert(1);opacity:.92}
+  .hero-stats{display:flex;gap:0;margin-top:44px;max-width:520px;border-top:1px solid rgba(255,255,255,.18);padding-top:24px}
+  .hero-stats div{flex:1;padding-right:18px}
+  .hero-stats div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
+  .hero-stats b{display:block;font:800 30px/1 "Plus Jakarta Sans",sans-serif;color:#fff;letter-spacing:-.02em}
+  .hero-stats span{display:block;margin-top:8px;font-size:13px;line-height:1.35;color:rgba(255,255,255,.75)}
+  @media(max-width:480px){.hero-stats{margin-top:32px}.hero-stats b{font-size:22px;white-space:nowrap}.hero-stats div{padding-right:12px}.hero-stats div+div{padding-left:12px}}
 
   /* hero cohort showcase (right column): a phone playing the selected game, icon rails either side */
   .cohort{position:relative;display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:26px;min-height:560px}
@@ -706,7 +710,11 @@
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSei0G1yo3fXCHnXCoTiRYikaanvLsEz4NVP7M7wocXXKvpIbw/viewform" target="_blank" rel="noopener" class="btn btn-light">Join the Batch 2 waitlist <span class="arrow">→</span></a>
           <a href="https://discord.gg/d269rrXDu3" target="_blank" rel="noopener" class="btn btn-ghost">Join our public community</a>
         </div>
-        <div class="nestmark"><img src="logos/nestlogo.svg" alt="nest"></div>
+        <div class="hero-stats">
+          <div><b>27</b><span>Batch 1 games live on Google Play</span></div>
+          <div><b>3 months</b><span>of mentorship and bootcamp</span></div>
+          <div><b>$20K</b><span>max funding per studio</span></div>
+        </div>
       </div>
 
       <div class="cohort reveal" id="cohort" aria-label="Games built by the Batch 1 cohort">
