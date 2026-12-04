@@ -118,14 +118,12 @@
     background:radial-gradient(circle,rgba(38,12,84,.5),transparent 62%);filter:blur(30px)}
   .hero .wrap{position:relative;z-index:2}
   .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:stretch}
-  .hero-box{position:relative;display:flex;flex-direction:column;padding:14px 0}
+  .hero-box{position:relative;display:flex;flex-direction:column;justify-content:center;padding:14px 0}
   .hero-box .eyebrow{color:#e7dcff}
   .hero-box .eyebrow::before{background:rgba(255,255,255,.8)}
   .hero-box h1{font-size:clamp(34px,4.7vw,54px);color:#fff;margin:22px 0 20px}
   .hero-box p{color:rgba(255,255,255,.86);font-size:17px;max-width:440px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-  .hero-box .nestmark{margin-top:auto;padding-top:40px}
-  .hero-box .nestmark img{height:26px;filter:brightness(0) invert(1);opacity:.92}
 
   /* hero cohort showcase (right column): a phone playing the selected game, icon rails either side */
   .cohort{position:relative;display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:26px;min-height:560px}
@@ -164,14 +162,20 @@
   .cohort-pause:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
   .cohort-pause svg{width:16px;height:16px;fill:currentColor}
   .cohort-pause .i-play{display:none} .cohort-pause[aria-pressed="true"] .i-play{display:block} .cohort-pause[aria-pressed="true"] .i-pause{display:none}
-  .cohort-now{position:relative;margin-top:22px;display:flex;align-items:center;gap:10px;min-width:200px;
-    padding:7px 18px 7px 7px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  .cohort-now{position:relative;margin-top:40px;display:flex;align-items:center;gap:16px;align-self:flex-start;max-width:460px;
+    padding:14px 14px 14px 14px;border-radius:22px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .cohort-now-ico{width:36px;height:36px;border-radius:10px;overflow:hidden;flex:0 0 auto}
-  .cohort-now-ico>*{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font:800 13px "Plus Jakarta Sans",sans-serif;color:#fff}
-  .cohort-now-txt{display:flex;flex-direction:column;line-height:1.2}
-  .cohort-now-name{font:800 15px "Plus Jakarta Sans",sans-serif;color:#fff}
-  .cohort-now-meta{font-size:12px;color:rgba(255,255,255,.75)}
+  .cohort-now-ico{width:64px;height:64px;border-radius:16px;overflow:hidden;flex:0 0 auto}
+  .cohort-now-ico>*{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;font:800 18px "Plus Jakarta Sans",sans-serif;color:#fff}
+  .cohort-now-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .cohort-now-label{font:700 11px "Plus Jakarta Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#d9c8ff;margin-bottom:5px}
+  .cohort-now-name{font:800 20px "Plus Jakarta Sans",sans-serif;color:#fff}
+  .cohort-now-meta{font-size:13.5px;color:rgba(255,255,255,.75);margin-top:3px}
+  .cohort-now-play{margin-left:auto;padding:10px 15px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;
+    font:700 13px "Plus Jakarta Sans",sans-serif;white-space:nowrap;text-decoration:none;transition:background .2s}
+  .cohort-now-play:hover{background:rgba(255,255,255,.28)}
+  .cohort-now-play:focus-visible{outline:3px solid #ffd43b;outline-offset:2px}
+  @media(max-width:480px){.cohort-now{margin-top:28px;align-self:stretch;gap:12px;padding:12px}.cohort-now-ico{width:52px;height:52px}.cohort-now-name{font-size:17px}.cohort-now-play{padding:9px 12px;font-size:12px}}
   @media(max-width:960px){.cohort{min-height:0}}
   @media(max-width:560px){
     .cohort{grid-template-columns:1fr;gap:20px}
@@ -706,7 +710,11 @@
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSei0G1yo3fXCHnXCoTiRYikaanvLsEz4NVP7M7wocXXKvpIbw/viewform" target="_blank" rel="noopener" class="btn btn-light">Join the Batch 2 waitlist <span class="arrow">→</span></a>
           <a href="https://discord.gg/d269rrXDu3" target="_blank" rel="noopener" class="btn btn-ghost">Join our public community</a>
         </div>
-        <div class="nestmark"><img src="logos/nestlogo.svg" alt="nest"></div>
+        <div class="cohort-now" aria-live="polite">
+          <span class="cohort-now-ico" id="cohortNowIco"></span>
+          <span class="cohort-now-txt"><span class="cohort-now-label">Now playing</span><b class="cohort-now-name" id="cohortNowName"></b><small class="cohort-now-meta" id="cohortNowMeta"></small></span>
+          <a class="cohort-now-play" id="cohortNowPlay" href="https://play.google.com/store/search?q=%22Nest%20Labs%20Games%22&amp;c=apps" target="_blank" rel="noopener">Google Play <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
 
       <div class="cohort reveal" id="cohort" aria-label="Games built by the Batch 1 cohort">
@@ -720,10 +728,6 @@
                 <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"/></svg>
               </button>
             </div>
-          </div>
-          <div class="cohort-now" aria-live="polite">
-            <span class="cohort-now-ico" id="cohortNowIco"></span>
-            <span class="cohort-now-txt"><b class="cohort-now-name" id="cohortNowName"></b><small class="cohort-now-meta" id="cohortNowMeta"></small></span>
           </div>
         </div>
         <div class="cohort-rail r" role="group" aria-label="Pick a game"></div>
@@ -1243,20 +1247,20 @@
   // Games without files show a coloured placeholder (c = gradient colours).
   (function(){
     var GAMES = [
-      {slug:'blast-connect', name:'Blast Connect', genre:'Puzzle', studio:'IF Play', c:['#4dabf7','#e8590c'], icon:'games/blast-connect/icon.webp', clip:'games/blast-connect/clip.mp4', poster:'games/blast-connect/poster.webp'},
-      {slug:'cats-chase', name:'Cat\'s Chase', genre:'Puzzle', studio:'Summerland Games', c:['#ffb98a','#e07b39'], icon:'games/cats-chase/icon.webp', clip:'games/cats-chase/clip.mp4', poster:'games/cats-chase/poster.webp'},
-      {slug:'pop-hero', name:'Pop Hero', genre:'Arcade', studio:'IF Play', c:['#7b5cd6','#3b2a7a'], icon:'games/pop-hero/icon.webp', clip:'games/pop-hero/clip.mp4', poster:'games/pop-hero/poster.webp'},
-      {slug:'sand-claw', name:'Sand Claw', genre:'Puzzle', studio:'Lato Games', c:['#f6b73c','#e2711d'], icon:'games/sand-claw/icon.webp', clip:'games/sand-claw/clip.mp4', poster:'games/sand-claw/poster.webp'},
-      {slug:'purrfect-sushi-idle', name:'Purrfect Sushi Idle', genre:'Casual', studio:'Peakxl', c:['#66d9e8','#e8a15c'], icon:'games/purrfect-sushi-idle/icon.webp', clip:'games/purrfect-sushi-idle/clip.mp4', poster:'games/purrfect-sushi-idle/poster.webp'},
-      {slug:'seaventure', name:'Seaventure', genre:'Casual', studio:'Outmind Studio', c:['#66d9e8','#1098ad'], icon:'games/seaventure/icon.webp', clip:'games/seaventure/clip.mp4', poster:'games/seaventure/poster.webp'},
-      {slug:'lava-push', name:'Lava Push', genre:'Casual', studio:'IF Play', c:['#ff8a5c','#d9480f'], icon:'games/lava-push/icon.webp', clip:'games/lava-push/clip.mp4', poster:'games/lava-push/poster.webp'},
-      {slug:'water-tank-sort', name:'Water Tank Sort', genre:'Puzzle', studio:'IF Play', c:['#748ffc','#364fc7'], icon:'games/water-tank-sort/icon.webp', clip:'games/water-tank-sort/clip.mp4', poster:'games/water-tank-sort/poster.webp'},
-      {slug:'grass-collect', name:'Grass Collect', genre:'Casual', studio:'IF Play', c:['#8ce99a','#2f9e44'], icon:'games/grass-collect/icon.webp', clip:'games/grass-collect/clip.mp4', poster:'games/grass-collect/poster.webp'},
-      {slug:'canon-evolution', name:'Canon Evolution', genre:'Casual', studio:'RAXY Dev', c:['#74c0fc','#1c7ed6'], icon:'games/canon-evolution/icon.webp', clip:'games/canon-evolution/clip.mp4', poster:'games/canon-evolution/poster.webp'}
+      {slug:'blast-connect', play:'com.ifplay.blastconnect', name:'Blast Connect', genre:'Puzzle', studio:'IF Play', c:['#4dabf7','#e8590c'], icon:'games/blast-connect/icon.webp', clip:'games/blast-connect/clip.mp4', poster:'games/blast-connect/poster.webp'},
+      {slug:'cats-chase', play:'com.SummerLand.CatsChase', name:'Cat\'s Chase', genre:'Puzzle', studio:'Summerland Games', c:['#ffb98a','#e07b39'], icon:'games/cats-chase/icon.webp', clip:'games/cats-chase/clip.mp4', poster:'games/cats-chase/poster.webp'},
+      {slug:'pop-hero', play:'com.irvanfaturohman.pophero', name:'Pop Hero', genre:'Arcade', studio:'IF Play', c:['#7b5cd6','#3b2a7a'], icon:'games/pop-hero/icon.webp', clip:'games/pop-hero/clip.mp4', poster:'games/pop-hero/poster.webp'},
+      {slug:'sand-claw', play:'com.latogames.sandclaw', name:'Sand Claw', genre:'Puzzle', studio:'Lato Games', c:['#f6b73c','#e2711d'], icon:'games/sand-claw/icon.webp', clip:'games/sand-claw/clip.mp4', poster:'games/sand-claw/poster.webp'},
+      {slug:'purrfect-sushi-idle', play:'com.Peakxl.PurrfectSushiIdle', name:'Purrfect Sushi Idle', genre:'Casual', studio:'Peakxl', c:['#66d9e8','#e8a15c'], icon:'games/purrfect-sushi-idle/icon.webp', clip:'games/purrfect-sushi-idle/clip.mp4', poster:'games/purrfect-sushi-idle/poster.webp'},
+      {slug:'seaventure', play:'com.outmindstudio.seaventure', name:'Seaventure', genre:'Casual', studio:'Outmind Studio', c:['#66d9e8','#1098ad'], icon:'games/seaventure/icon.webp', clip:'games/seaventure/clip.mp4', poster:'games/seaventure/poster.webp'},
+      {slug:'lava-push', play:'com.ifplay.lavapush', name:'Lava Push', genre:'Casual', studio:'IF Play', c:['#ff8a5c','#d9480f'], icon:'games/lava-push/icon.webp', clip:'games/lava-push/clip.mp4', poster:'games/lava-push/poster.webp'},
+      {slug:'water-tank-sort', play:'com.ifplay.watertanksort', name:'Water Tank Sort', genre:'Puzzle', studio:'IF Play', c:['#748ffc','#364fc7'], icon:'games/water-tank-sort/icon.webp', clip:'games/water-tank-sort/clip.mp4', poster:'games/water-tank-sort/poster.webp'},
+      {slug:'grass-collect', play:'com.ifplay.grasscollect', name:'Grass Collect', genre:'Casual', studio:'IF Play', c:['#8ce99a','#2f9e44'], icon:'games/grass-collect/icon.webp', clip:'games/grass-collect/clip.mp4', poster:'games/grass-collect/poster.webp'},
+      {slug:'canon-evolution', play:'com.raxydev.canonevolution', name:'Canon Evolution', genre:'Casual', studio:'RAXY Dev', c:['#74c0fc','#1c7ed6'], icon:'games/canon-evolution/icon.webp', clip:'games/canon-evolution/clip.mp4', poster:'games/canon-evolution/poster.webp'}
     ];
     var root = document.getElementById('cohort'); if(!root) return;
     var screen = document.getElementById('cohortScreen'), pauseBtn = document.getElementById('cohortPause');
-    var nowIco = document.getElementById('cohortNowIco'), nowName = document.getElementById('cohortNowName'), nowMeta = document.getElementById('cohortNowMeta');
+    var nowPlay = document.getElementById('cohortNowPlay'), nowIco = document.getElementById('cohortNowIco'), nowName = document.getElementById('cohortNowName'), nowMeta = document.getElementById('cohortNowMeta');
     var rails = root.querySelectorAll('.cohort-rail');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var current = -1, paused = reduce, userPicked = false, timer = null;
@@ -1317,7 +1321,7 @@
       picks.forEach(function(p, j){ p.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       if(clips[i].play) clips[i].currentTime = 0;
       nowIco.innerHTML = ''; nowIco.appendChild(iconEl(g));
-      nowName.textContent = g.name; nowMeta.textContent = g.genre + ' · ' + (g.studio || 'Batch 1');
+      nowName.textContent = g.name; if(g.play){ nowPlay.href = 'https://play.google.com/store/apps/details?id=' + g.play; nowPlay.setAttribute('aria-label', g.name + ' on Google Play'); } nowMeta.textContent = g.genre + ' · ' + (g.studio || 'Batch 1');
       sync();
     }
     pauseBtn.addEventListener('click', function(){ paused = !paused; sync(); });
