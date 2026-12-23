@@ -245,6 +245,14 @@ html:not(.m) .hT{background:radial-gradient(ellipse 660px 62% at calc(var(--ox,0
 html:not(.m) .hT .cp,html:not(.m) .hint{left:calc(var(--ox,0px) + 120px)}
 html:not(.m) .endE .belt{left:var(--ox,0px)}
 
+/* mentor and timeline motion */
+.ment{overflow:hidden}
+.pl b{font-variant-numeric:tabular-nums}
+.pl svg{overflow:visible}
+.pl b{transform-origin:0 100%}.cd b{transform-origin:100% 100%}
+html.m .cd b{transform-origin:0 100%}
+#tl{overflow:hidden}
+
 /* ---- apply check ---- */
 #aq{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,3,12,.8);color:var(--t);overflow:hidden}
 #aq[open]{display:grid;place-items:center}
@@ -330,15 +338,15 @@ const set=(e,w,h,s)=>{e.setAttribute('width',w);e.setAttribute('height',h);e.set
 function mentors(m){
  const ims=['#m1','#m2','#m3'].map($);ims.forEach(e=>e.style.cssText='');
  if(m){[[0,206,-6],[1,232,-6],[2,226,-18]].forEach(([i,h,r])=>ims[i].style.cssText=`height:${h}px;right:${r}px;bottom:0`);return}
- SVGH.forEach(e=>{const W=e.clientWidth,H=e.clientHeight,top=510,d=34,w=W-d;set(e.querySelector('svg'),W,H,block(0,H+4,w,H-top,d,[62,48,178])+[0,1,2,3].map(k=>`<ellipse cx="${W*.17+k*W*.225}" cy="${top-d/2-3}" rx="${W*.075}" ry="7" fill="#8c76ee"/><ellipse cx="${W*.17+k*W*.225}" cy="${top-d/2-8}" rx="${W*.075}" ry="7" fill="#7a63e2"/>`).join(''))});
+ SVGH.forEach(e=>{const W=e.clientWidth,H=e.clientHeight,top=510,d=34,w=W-d;set(e.querySelector('svg'),W,H,block(0,H+44,w,H+40-top,d,[62,48,178])+[0,1,2,3].map(k=>`<ellipse cx="${W*.17+k*W*.225}" cy="${top-d/2-3}" rx="${W*.075}" ry="7" fill="#8c76ee"/><ellipse cx="${W*.17+k*W*.225}" cy="${top-d/2-8}" rx="${W*.075}" ry="7" fill="#7a63e2"/>`).join(''))});
  const pw=SVGH[0].clientWidth;[[560,320/590,430/590,.5],[470,467/571,556/571,.5],[490,456/669,650/669,.5]].forEach(([h,r,f,c],i)=>{const e=ims[i];e.style.height=h+'px';e.style.left=(pw-34)/2+17-h*r*c+'px';e.style.top=510-17-h*f+'px'});ims[0].style.zIndex=2}
 
 /* ---------- timeline ---------- */
 {const F='https://docs.google.com/forms/d/e/1FAIpQLSeBdwM4NosAaK8Kj9QZ8ZlYvaISI0ZJ9s8_zAG71B-dvPlMxQ/viewform';
  const T=[['18 Dec','Applications open'],['3 Jan','Info session',1],['8 Jan','Game teardown',1],['23 Jan','Applications close'],['24–27 Jan','Interviews'],['28 Jan','Results'],['1 Feb','Program starts'],['30 Apr','Finish']],W=1200,H=560,p=(W-16)/8;
  set($('#tl'),W,H,T.map((t,i)=>{const h=70+i*52,x=i*p,k=i==3||i==6,c=i==0?[70,56,170]:k?[136,100,238]:[44,35,80];
-  const s=block(x,H,p-14,h,14,c)+`<text x="${x+2}" y="${H-h-54}" fill="#f5f2ff" font-size="22" font-weight="700">${t[0]}</text><text x="${x+2}" y="${H-h-26}" fill="#a59dc2" font-size="14.5"${t[2]?' class="tlk"':''}>${t[1]}</text>`;
-  return t[2]?`<a href="${F}" target="_blank" rel="noopener" aria-label="${t[1]}, ${t[0]}">${s}</a>`:s}).join(''));
+  const s=block(x,H+40,p-14,h+40,14,c)+`<path class="lit" d="M${x} ${H-h}h${p-14}V${H}h${14-p}z" fill="#9a78ff" opacity="0"/>`+`<text x="${x+2}" y="${H-h-54}" fill="#f5f2ff" font-size="22" font-weight="700">${t[0]}</text><text x="${x+2}" y="${H-h-26}" fill="#a59dc2" font-size="14.5"${t[2]?' class="tlk"':''}>${t[1]}</text>`;
+  return `<g class="stp">${t[2]?`<a href="${F}" target="_blank" rel="noopener" aria-label="${t[1]}, ${t[0]}">${s}</a>`:s}</g>`}).join(''));
  $('#tlm').innerHTML=T.map((t,i)=>`<li class="${i==0?'first':i==3||i==6?'hi':''}"><b>${t[0]}</b>${t[2]?`<a href="${F}" target="_blank" rel="noopener">${t[1]}</a>`:`<span>${t[1]}</span>`}</li>`).join('')}
 
 /* ---------- road ---------- */
@@ -361,6 +369,33 @@ function road(m){
  window.route=route;onS()}
 const onS=()=>{if(window.__p!==undefined||!innerWidth)return;const r=rt.getBoundingClientRect();if(r.height)route((innerHeight*.62-r.top)/r.height)};
 addEventListener('scroll',onS,{passive:true});
+
+/* ---------- mentors drop in, numbers rise, steps climb. Replays each time you come back ---------- */
+if(!RM){
+ const fall=x=>x<=0?0:x<.6?(x/.6)**2:x<.84?1-.07*Math.sin((x-.6)/.24*Math.PI):x<1?1-.02*Math.sin((x-.84)/.16*Math.PI):1;
+ const back=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2};
+ const out=x=>1-(1-cl(x))**3;
+ const num=b=>{const full=b.textContent,k=full.match(/^([\d.]+)(.*)$/);let last=full;return u=>{const v=u>=1?full:Math.round(+k[1]*out(u))+k[2];if(v!==last)b.textContent=last=v;b.style.transform=u>1&&u<1.22?`scale(${1+.09*Math.sin((u-1)/.22*Math.PI)})`:''}};
+ /* start once `at` of the element is on screen, rearm when it is fully off screen */
+ const cue=(e,at)=>{let t0=null;return t=>{const r=e.getBoundingClientRect(),off=!r.height||r.bottom<-60||r.top>innerHeight+60;if(off)t0=null;else if(t0===null&&r.top+r.height*at<innerHeight)t0=t;return{off,u:t0===null?-1:t-t0}}};
+ const feet=[430/590,556/571,650/669];
+ SVGH.forEach((c,i)=>{const im=c.querySelector('img'),sv=c.querySelector('svg'),tx=c.querySelector('div'),b=tx.querySelector('b'),n=num(b),go=cue(c,.3),gn=cue(b,1);let was=false,tn=null;
+  loops.push(t=>{const s=go(t),q=gn(t);if(s.off&&was)return;was=s.off;
+   const m=isM(),u=s.u-(m?0:i*.16),rise=m?0:(1-back(u/.7))*440,d=(u-(m?.05:.5))/.75;
+   sv.style.transform=tx.style.transform=rise?`translateY(${rise}px)`:'';
+   /* landing squash, then a hop that passes from mentor to mentor */
+   const l=cl((d-.6)/.3),sq=d>.6?Math.sin(l*Math.PI)*.07:0,w=u>2.4?((t+4.5-i*.32)%4.5)/.62:2,hop=w<1?Math.sin(w*Math.PI)*(m?12:30):0,ds=w>=1&&w<1.3&&u>2.4?Math.sin((w-1)/.3*Math.PI)*.04:0;
+   im.style.transformOrigin=`50% ${m?100:feet[i]*100}%`;
+   im.style.opacity=cl(d/.12);
+   im.style.transform=`translateY(${-(1-fall(d))*(m?250:360)-hop}px) scale(${1+(sq+ds)*.6},${1-sq-ds})`;
+   if(q.u<0||s.u<0)tn=null;else if(tn===null&&d>=.6)tn=t;n(q.off?1:tn===null?0:(t-tn)/1.8)})});
+ const stp=$$('.stp'),lit=$$('#tl .lit'),li=$$('#tlm li'),gt=cue($('#tl'),.3),gl=li.map(e=>cue(e,.6)),cb=$('.cd b'),gc=cb&&cue(cb,1),nc=cb&&num(cb);
+ loops.push(t=>{
+  if(cb){const s=gc(t);nc(s.off?1:s.u<0?0:s.u/1.5)}
+  if(isM()){li.forEach((e,i)=>{const s=gl[i](t),k=out(s.u/.6);e.style.transform=k<1?`translateX(${(1-k)*-60}px)`:'';e.style.opacity=k});return}
+  const s=gt(t);if(s.off&&s.u<0&&stp[0].z)return;stp[0].z=s.off;
+  stp.forEach((g,i)=>{const u=s.u-i*.13,h=70+i*52+90;g.style.transform=`translateY(${(1-back(u/.75))*h}px)`;
+   const w=s.u>2?((s.u-2)%4-i*.16)/.7:-1;lit[i].setAttribute('opacity',w>0&&w<1?.5*Math.sin(w*Math.PI):0)})})}
 
 /* ---------- skill tree ---------- */
 {const TN=[[0,263],[248,140],[248,386],[496,40],[496,263],[496,486],[744,140],[744,386],[990,40],[990,263],[990,486]],TE=[[0,1],[0,2],[1,3],[1,4],[2,4],[2,5],[3,6],[4,6],[4,7],[5,7],[6,8],[6,9],[7,9],[7,10]],ts=$('#ts'),nod=$$('.nod');
