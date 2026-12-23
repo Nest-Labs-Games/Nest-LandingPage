@@ -239,6 +239,38 @@ html.m footer>div+div{display:flex;justify-content:center;flex-wrap:wrap;gap:0 8
 html.m footer a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;min-width:64px;margin:0 6px}
 
 @media(prefers-reduced-motion:reduce){.endm .cn{animation:none}.rp,.pad,.nod{transition:none}}
+
+/* ---- apply check ---- */
+#aq{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,3,12,.8);color:var(--t);overflow:hidden}
+#aq[open]{display:grid;place-items:center}
+#aq::backdrop{background:transparent}
+.aqp{position:relative;width:600px;background:#17112b;clip-path:var(--st);overflow:hidden}
+.aqs{position:relative;height:270px;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 90%,#4d36cf,transparent),#110b26}
+.aqf{position:absolute;left:0;right:0;bottom:0;height:26px;background:linear-gradient(#3b27b4,#2a1c92)}
+.aqg{position:absolute;left:50%;width:192px;height:29px;margin-left:-96px;bottom:14px;border:2px dashed rgba(200,186,255,.38);z-index:1}.aqg+.aqg{bottom:43px}.aqg+.aqg+.aqg{bottom:72px}#aq.end .aqg{visibility:hidden}
+.aqk{position:absolute;left:50%;width:192px;height:58px;margin-left:-96px;z-index:2}
+.aqk span{position:absolute;inset:0;display:block}
+.aqk span:first-child{clip-path:inset(-9px 50% -9px -9px)}.aqk span:last-child{clip-path:inset(-9px -9px -9px 50%)}
+.aqk img{width:192px;display:block}
+.aqk b{position:absolute;left:0;right:0;top:29px;height:29px;display:grid;place-items:center;font-size:14px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.aqk.k b{color:#1d1250}
+.aqr{position:absolute;left:50%;width:62px;margin-left:-31px;bottom:128px;z-index:3;visibility:hidden}
+.aqx{position:absolute;right:14px;top:14px;z-index:5;width:48px;height:48px;border:0;background:rgba(7,5,15,.5);color:#fff;display:grid;place-items:center;cursor:pointer}
+.aqx:hover{background:#6a3df0}.aqx:focus-visible{outline-offset:-3px}
+.aqt{padding:30px 40px 40px}
+.aqn{font-size:15px;font-weight:700;color:var(--v)}
+#aq h2{font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.04em;margin-top:8px;min-height:75px;text-wrap:balance;outline:0}
+#aq.end h2{min-height:0;margin-top:0}#aq.end .aqn{display:none}
+.aqd{font-size:19px;font-weight:600;color:#c9c0e4;margin-top:12px}.aqd:empty{display:none}
+.aqb{display:flex;gap:12px;margin-top:26px;align-items:center}
+.aqb button,.aqb a{flex:1;height:64px;border:0;font:800 20px Manrope,sans-serif;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.aqb .y{background:var(--g)}.aqb .n{background:#2d2350}.aqb .y:hover{background:#7a55ee}.aqb .n:hover{background:#3b2f68}
+.aqb :focus-visible{outline-offset:-5px}
+html.m #aq{padding-bottom:calc(90px/var(--z,1));place-items:center}
+html.m .aqp{width:350px}html.m .aqs{height:236px}
+html.m.short .aqs{height:206px}html.m.short .aqr{width:44px;margin-left:-22px}
+html.m .aqt{padding:22px 22px 24px}html.m #aq h2{font-size:24px;min-height:80px}html.m #aq.end h2{min-height:0;font-size:27px}html.m .aqd{font-size:17px}html.m .aqb{margin-top:20px}html.m .aqb button,html.m .aqb a{height:56px;font-size:18px}html.m .lg{justify-content:center;gap:110px}
+html.m .lg{display:flex;justify-content:center;gap:48px}
 </style>
 </head>
 <body class="vE">
@@ -250,10 +282,11 @@ html.m footer a{display:inline-flex;align-items:center;justify-content:center;mi
 <div class="pl"><img loading="lazy" decoding="async" id="m3" alt="KazDev" src="assets/kazdev.webp"><svg></svg><div><b>258M+</b><span>visits</span><strong>KazDev</strong><small>Co-founder, Nog Studios</small></div></div></div></div></section>
 
 <section class="w time" id="timeline"><div class="th"><h2>Start on<em>1 February.</em></h2><div class="cd"><b>31</b>days left to apply</div></div><svg id="tl"></svg><ol id="tlm"></ol></section>
-<section class="w who"><h2>Is this you?</h2><div class="fl"><div class="fc"><span>Team</span>2 to 5 people</div><div class="fc"><span>Based in</span>Indonesia</div><div class="fc"><span>Time</span>5 hours a day</div><div class="fc"><span>Experience</span>You can ship a Roblox game</div><div class="fc"><span>Game</span>New, any genre</div><div class="fc"><span>Lead</span>18+</div></div></section>
-<section class="w part"><div class="lg"><img loading="lazy" decoding="async" src="assets/w_azur.webp" alt="Azur Games" style="height:52px"><img loading="lazy" decoding="async" src="assets/w_boombit.webp" alt="Boombit" style="height:27px"><img loading="lazy" decoding="async" src="assets/w_noctua.webp" alt="Noctua" style="height:74px"><img loading="lazy" decoding="async" src="assets/w_admob.webp" alt="AdMob" style="height:60px"><img loading="lazy" decoding="async" src="assets/w_ekraf.webp" alt="EKRAF" style="height:84px"><img loading="lazy" decoding="async" src="assets/w_iggi.webp" alt="IGGI" style="height:66px"></div></section>
+<section class="w who"><h2>Applicant Criteria</h2><div class="fl"><div class="fc"><span>Team</span>2 to 5 people</div><div class="fc"><span>Based in</span>Indonesia</div><div class="fc"><span>Time</span>At least 4 hours a day</div><div class="fc"><span>Experience</span>You can ship a Roblox game</div><div class="fc"><span>Game</span>New, any genre</div><div class="fc"><span>Lead</span>18+</div></div></section>
+<section class="w part"><div class="lg"><img loading="lazy" decoding="async" src="assets/w_ekraf.webp" alt="EKRAF" style="height:84px"><img loading="lazy" decoding="async" src="assets/w_iggi.webp" alt="IGGI" style="height:66px"></div></section>
 <section class="w faq" id="faq"><h2>Quick answers</h2><div><details class="q" open><summary>Is it really free?</summary><p>Yes. No fee to apply or join.</p></details><details class="q"><summary>Is it online?</summary><p>Yes, fully online.</p></details><details class="q"><summary>Which language?</summary><p>Sessions are mixed Indonesian and English. The form is in English.</p></details><details class="q"><summary>Do we need a company?</summary><p>No. A team lead aged 18 or older signs. A parent co-signs for members aged 16 or 17.</p></details><details class="q" style="border-bottom:1px solid var(--line)"><summary>Can we bring a live game?</summary><p>No. Bring a new concept or an unreleased prototype. You can show live games as your portfolio.</p></details></div></section>
 <section class="endE"><div class="belt" style="top:320px"><img loading="lazy" decoding="async" class="l" src="assets/beltB.webp" alt=""><div class="slat"></div><div class="its"></div><img loading="lazy" decoding="async" class="l" src="assets/beltF.webp" alt="" style="z-index:3"><div class="bl">Your<br>idea</div><img loading="lazy" decoding="async" class="chest" src="assets/t_invest.webp" alt=""></div><div class="w"><h2>Apply now. It's free.</h2><p>Applications close 23 January 2027</p><a class="b" href="https://docs.google.com/forms/d/e/1FAIpQLSfEIVprYXbadnMy-Uu6Yt2qF9bCQVayOdIORQfxoKY3D7i0tQ/viewform" target="_blank" rel="noopener">Apply now</a><div class="endm" aria-hidden="true"><img loading="lazy" decoding="async" class="ch0" src="assets/t_invest.webp" alt=""><img loading="lazy" decoding="async" class="cn" src="assets/t_coin.webp" alt="" style="left:30px;top:70px;animation-delay:-0.00s"><img loading="lazy" decoding="async" class="cn" src="assets/t_coin.webp" alt="" style="left:62px;top:180px;animation-delay:-0.37s"><img loading="lazy" decoding="async" class="cn" src="assets/t_coin.webp" alt="" style="left:286px;top:40px;animation-delay:-0.74s"><img loading="lazy" decoding="async" class="cn" src="assets/t_coin.webp" alt="" style="left:312px;top:150px;animation-delay:-1.11s"><img loading="lazy" decoding="async" class="cn" src="assets/t_coin.webp" alt="" style="left:170px;top:0px;animation-delay:-1.48s"></div></div></section><footer class="w"><div>© 2026 PT. Nest Labs Games. Not affiliated with or endorsed by Roblox.</div><div><a href="https://discord.gg/MFjdK8kj8t" target="_blank" rel="noopener">Discord</a><a href="mailto:ghazy@nestlabs.gg">ghazy@nestlabs.gg</a><a href="../privacy/" target="_top">Privacy</a></div></footer>
+<dialog id="aq" aria-labelledby="aqq"><div class="aqp"><button type="button" class="aqx" aria-label="Close"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 3l14 14M17 3L3 17"/></svg></button><div class="aqs" aria-hidden="true"><img loading="lazy" decoding="async" class="aqr" src="assets/t_rk.webp" alt=""><i class="aqf"></i><i class="aqg"></i><i class="aqg"></i><i class="aqg"></i></div><div class="aqt"><p class="aqn"></p><h2 id="aqq" tabindex="-1" aria-live="polite"></h2><p class="aqd"></p><div class="aqb"></div></div></div></dialog>
 
 <script>
 /* page script: same motion as the approved mockup, made re-runnable for resize, phone layout and the dock */
@@ -415,6 +448,35 @@ addEventListener('nest:show',e=>{live=true;layout();const h=(e.detail&&e.detail.
  const go2=()=>{if(!jump(h))scrollTo({top:0,behavior:'instant'})};go2();setTimeout(go2,30);
  resetTower();galShow()});
 addEventListener('nest:hide',()=>{live=false;galShow();$$('video').forEach(v=>v.pause())});
+/* ---------- apply check: three yes/no questions before the form ---------- */
+{const FORM=$('.hT .act .b').href,aq=$('#aq'),st=aq.querySelector('.aqs'),rk=aq.querySelector('.aqr'),nn=aq.querySelector('.aqn'),hh=$('#aqq'),dd=aq.querySelector('.aqd'),bb=aq.querySelector('.aqb');
+ const Q=[['Are you from Indonesia?','Indonesia','tw0'],['Do you have more than 6 months of experience in Roblox?','6+ months','tw3'],['Can you commit at least 4 hours per day for the incubator?','4+ hours a day','tw5']];
+ let i=0,lock=0,ks=[];
+ const an=(e,k,o)=>e.animate(k,{fill:'both',...o,duration:RM?0:o.duration,delay:RM?0:o.delay||0});
+ const btn=(t,c,f)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.onclick=f;bb.append(b)};
+ const say=(n,h,d)=>{nn.textContent=n;hh.textContent=h;dd.textContent=d||'';bb.innerHTML=''};
+ const brick=n=>{const [,l,im]=Q[n],e=document.createElement('div'),f=`<span><img src="assets/t_${im}.webp" alt=""><b>${l}</b></span>`;e.className='aqk'+(n==1?' k':'');e.innerHTML=f+f;e.style.bottom=14+n*29+'px';e.style.zIndex=2+n;st.append(e);ks.push(e);
+  an(e,[{transform:'translateY(-300px) rotate(-7deg)',easing:'cubic-bezier(.5,0,.9,.6)'},{transform:'none',offset:.62,easing:'ease-out'},{transform:'translateY(-7px)',offset:.8,easing:'ease-in'},{transform:'none'}],{duration:480});return e};
+ const clear=()=>{ks.forEach(e=>e.remove());ks=[];rk.getAnimations().forEach(a=>a.cancel());st.getAnimations().forEach(a=>a.cancel());rk.style.visibility=''};
+ const ask=()=>{aq.classList.remove('end');say(`${i+1} of 3`,Q[i][0]);btn('Yes','y',()=>ans(true));btn('No','n',()=>ans(false));hh.focus({preventScroll:true})};
+ /* a No is final for this cohort on this browser: Apply shows the same result again. Change the key for the next cohort. */
+ const KEY='nest-roblox-apply-2027-02';let no=null;
+ const keep=n=>{no=n;try{localStorage.setItem(KEY,n)}catch(e){}},kept=()=>{try{const v=localStorage.getItem(KEY);if(v!==null)no=+v}catch(e){}return no};
+ const start=()=>{clear();const k=kept();if(k===0||k===1||k===2){for(let n=0;n<=k;n++)brick(n);i=k;return fail()}i=0;ask()};
+ const ans=y=>{if(performance.now()<lock)return;lock=performance.now()+350;brick(i);if(!y)return fail();if(++i<3)return ask();win()};
+ const win=()=>{window.open(FORM,'_blank','noopener');aq.classList.add('end');say('',"You're eligible.",'The form opens in a new tab.');const a=document.createElement('a');a.className='y';a.href=FORM;a.target='_blank';a.rel='noopener';a.textContent='Open the form';bb.append(a);hh.focus({preventScroll:true});
+  rk.style.visibility='visible';an(rk,[{transform:'translateY(-300px)',easing:'ease-in'},{transform:'none',offset:.3},{transform:'none',offset:.6,easing:'ease-in'},{transform:RM?'none':'translateY(-360px)'}],{duration:2000,delay:380})};
+ /* the brick lands, cracks in two and takes the tower down with it */
+ const fail=()=>{aq.classList.add('end');keep(i);say('',"Sorry, you're not eligible to register.",'Gain experience and register for the next cohort.');btn('Close','n',()=>aq.close());hh.focus({preventScroll:true});
+  an(st,[0,-9,8,-6,4,0].map(x=>({transform:`translateX(${x}px)`})),{duration:380,delay:300});
+  ks.forEach((e,n)=>[...e.children].forEach((h,s)=>{const d=s?1:-1,x=d*(26+n*44),r=d*(7+n*5);h.style.transformOrigin=s?'75% 100%':'25% 100%';
+   an(h,[{transform:'none',filter:'none',easing:'ease-out'},{transform:`translate(${x*.5}px,-${26+n*10}px) rotate(${r*2.2}deg)`,filter:'grayscale(.4)',offset:.35,easing:'ease-in'},{transform:`translate(${x}px,${n*29}px) rotate(${r}deg)`,filter:'grayscale(.85) brightness(.75)',offset:.8},{transform:`translate(${x*1.06}px,${n*29}px) rotate(${r*.8}deg)`,filter:'grayscale(.85) brightness(.75)'}],{duration:900,delay:420+(ks.length-1-n)*70})}))};
+ document.addEventListener('click',e=>{const a=e.target.closest('a.b');if(!a||a.href!==FORM)return;e.preventDefault();html.style.setProperty('--z',ZM());aq.showModal();start()});
+ aq.addEventListener('click',e=>{if(e.target===aq)aq.close()});aq.querySelector('.aqx').onclick=()=>aq.close();aq.addEventListener('close',clear);
+ /* the page behind stays still */
+ ['wheel','touchmove'].forEach(n=>aq.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+ aq.addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key)||e.key==' '&&e.target===hh)e.preventDefault()});
+ addEventListener('nest:hide',()=>aq.open&&aq.close())}
 })();
 </script>
 <script src="../js/dock.js" data-current="roblox"></script>
