@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://nestlabs.games/robloxincubator/assets/share.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../logos/favicon.png">
 <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<script>window.nestZoom=function(){var w=innerWidth,h=document.documentElement;if(!w)return;var m=w<820,z=w/(m?390:1440);h.classList.toggle('m',m);h.style.zoom=Math.abs(z-1)>.01?z:''};nestZoom()</script>
+<script>window.nestZoom=function(){var w=innerWidth,h=document.documentElement;if(!w)return;var m=w<820,z=m?w/390:Math.min(w/1440,.9);h.classList.toggle('m',m);h.style.zoom=Math.abs(z-1)>.01?z:''};nestZoom()</script>
 <style>
 @font-face{font-family:Manrope;src:url(assets/manrope.woff2) format('woff2');font-display:swap;font-weight:200 800}
 :root{--bg:#07050f;--s1:#100c1d;--s2:#1a1430;--s3:#251d42;--line:rgba(226,218,255,.13);--t:#f5f2ff;--m:#a59dc2;--v:#a88bfa;--n1:#8864ee;--n2:#5a48dc;--n3:#2f249e;--up:#63d6a0;--g:linear-gradient(135deg,#8864ee,#5a48dc 48%,#2f249e);
@@ -240,6 +240,11 @@ html.m footer a{display:inline-flex;align-items:center;justify-content:center;mi
 
 @media(prefers-reduced-motion:reduce){.endm .cn{animation:none}.rp,.pad,.nod{transition:none}}
 
+/* wide screens: keep the hero and conveyor in the same centred column as the rest */
+html:not(.m) .hT{background:radial-gradient(ellipse 660px 62% at calc(var(--ox,0px) + 1066px) 66%,#4d36cf,transparent),linear-gradient(120deg,#0a0618,#170d42)}
+html:not(.m) .hT .cp,html:not(.m) .hint{left:calc(var(--ox,0px) + 120px)}
+html:not(.m) .endE .belt{left:var(--ox,0px)}
+
 /* ---- apply check ---- */
 #aq{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(5,3,12,.8);color:var(--t);overflow:hidden}
 #aq[open]{display:grid;place-items:center}
@@ -379,6 +384,7 @@ const probe=mk(document.body,'');probe.style.cssText='position:absolute;left:-9p
 let H=900,TX=940,TY=846,TOP=0;
 function place(){
  const z=ZM(),m=isM();
+ const ox=m?0:Math.max(0,(innerWidth/z-1440)/2);html.style.setProperty('--ox',ox+'px');   /* centre the 1440 layout on wide screens */
  if(m){
   H=Math.max(480,(probe.offsetHeight||innerHeight)/z);html.classList.toggle('short',H<760);html.style.setProperty('--H',H);
   const dock=82/z,cp=$('.hT .cp'),textEnd=cp.offsetTop+cp.offsetHeight;
@@ -392,7 +398,7 @@ function place(){
   H=Math.max(700,Math.min(1100,innerHeight/z));html.classList.remove('short');html.style.setProperty('--H',H);
   /* narrow windows: the centred dock reaches the tower and hint, so lift them above it */
   const tight=innerWidth<1000;
-  TX=940;TY=tight?Math.min(H-54,H-96/z):H-54;TOP=0;rig.style.transform='';
+  TX=940+ox;TY=tight?Math.min(H-54,H-96/z):H-54;TOP=0;rig.style.transform='';
   base.style.height=(H-TY+16)+'px';hint.style.bottom=tight?(90/z)+'px':'';
   /* very short windows (phone held sideways): no room left for the hint under the text */
   const cp=$('.hT .cp');hint.style.visibility=tight&&H-90/z-30<cp.offsetTop+cp.offsetHeight?'hidden':'';
